@@ -29,3 +29,18 @@ Expected behavior
 415 Unsupported Media Type when Content-Type is not application/json
 
 400 Bad Request when body is missing/empty (if enabled)
+
+
+
+## Middleware: requireJson
+
+### Problem
+APIs that expect JSON often fail when clients send incorrect or missing
+Content-Type headers. This leads to unclear errors and duplicated validation
+logic in routes.
+
+### Solution
+This middleware ensures that incoming requests declare
+`Content-Type: application/json` before reaching the route handler.
+
+If the requirement is not met, the request is rejected early with HTTP 415.
